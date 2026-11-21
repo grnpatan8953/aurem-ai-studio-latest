@@ -8,8 +8,7 @@ OWNER_EMAILS = "mindforge8953@gmail.com"
 # Recommended after first owner sign-in: lock to immutable Google subject ID(s):
 # OWNER_SUBS = ""
 # Production security: set to your exact Cloudflare Pages dashboard URL (no trailing slash):
-# DASHBOARD_ALLOWED_ORIGINS = "https://your-aurem-owner-dashboard.pages.dev"
-
+DASHBOARD_ALLOWED_ORIGINS = "https://aurem-owner-dashboard.pages.dev"
 [[durable_objects.bindings]]
 name = "OWNER_CONTROL_DO"
 class_name = "AuremOwnerControlDO"
