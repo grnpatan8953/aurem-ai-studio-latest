@@ -29,3 +29,15 @@ class_name = "AuremOwnerControlDO"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["AuremOwnerControlDO"]
+
+# GODZILLA 2.0 - Safe Pull Request Preview
+# Isolated from production Owner Control
+
+[previews.vars]
+ALLOWED_CLIENT_IDS = "preview-no-real-google-login"
+OWNER_EMAILS = "nobody@example.invalid"
+DASHBOARD_ALLOWED_ORIGINS = "https://preview.invalid"
+
+[[previews.durable_objects.bindings]]
+name = "OWNER_CONTROL_DO"
+class_name = "AuremOwnerControlDO"
