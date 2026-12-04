@@ -1,14 +1,27 @@
-name = "aurem-owner-control"
+# Deployment configuration for the EXISTING production AUREM Owner Control Worker.
+# Targets `aurem-ai-studio-latest` (https://aurem-ai-studio-latest.grnpatan8953.workers.dev)
+# directly so `npx wrangler deploy` updates the live Worker in place without creating a
+# second Worker, preserving its OWNER_CONTROL_DO namespace, AuremOwnerControlDO class,
+# SQLite migration history ("v1"), encrypted secrets, and stored device records.
+name = "aurem-ai-studio-latest"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
+# Preserve additional existing dashboard-managed runtime variables when publishing.
+keep_vars = true
 
 [vars]
 ALLOWED_CLIENT_IDS = "119004603451-bnmu5tolkta41d5fgas0geueekpmf8bj.apps.googleusercontent.com"
 OWNER_EMAILS = "mindforge8953@gmail.com"
-# Recommended after first owner sign-in: lock to immutable Google subject ID(s):
-# OWNER_SUBS = ""
-# Production security: set to your exact Cloudflare Pages dashboard URL (no trailing slash):
 DASHBOARD_ALLOWED_ORIGINS = "https://aurem-owner-dashboard.pages.dev"
+# Preserve existing dashboard/secret bindings in Cloudflare Dashboard or configure via Wrangler:
+# OWNER_SUBS = ""
+# Dashboard allowed origins is explicitly set above to match the live Pages URL.
+#
+# Firebase Cloud Messaging (HTTP v1) secrets — NEVER commit keys here; verify/set via:
+#   npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON --name aurem-ai-studio-latest
+# (Existing secrets configured on `aurem-ai-studio-latest` are preserved across deploys.)
+
 [[durable_objects.bindings]]
 name = "OWNER_CONTROL_DO"
 class_name = "AuremOwnerControlDO"
@@ -16,3 +29,15 @@ class_name = "AuremOwnerControlDO"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["AuremOwnerControlDO"]
+
+# GODZILLA 2.0 - Safe Pull Request Preview
+# Isolated from production Owner Control
+
+[previews.vars]
+ALLOWED_CLIENT_IDS = "preview-no-real-google-login"
+OWNER_EMAILS = "nobody@example.invalid"
+DASHBOARD_ALLOWED_ORIGINS = "https://preview.invalid"
+
+[[previews.durable_objects.bindings]]
+name = "OWNER_CONTROL_DO"
+class_name = "AuremOwnerControlDO"
